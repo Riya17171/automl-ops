@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Data and ML artifacts (never commit datasets or models)
+data/
+storage/
+mlruns/
+mlartifacts/
+*.parquet
+*.pkl
+*.joblib
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

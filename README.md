@@ -1,0 +1,82 @@
+# AutoML Ops — Autonomous ML Engineer
+
+An agentic platform that turns a raw dataset and a plain-English objective into an evaluated, deployable and monitored machine learning model.
+
+> "Predict customer churn while minimizing false negatives."
+
+From an objective like this, a team of specialised agents profiles the data, cleans it, engineers features, trains and tunes candidate models, explains the winner, deploys it behind an API after human approval, and watches it for drift.
+
+**Status:** Milestone 1 — project foundation (started 2026-12-21). Progress is tracked one commit per day in [`docs/DAILY_PLAN.md`](docs/DAILY_PLAN.md).
+
+## How it works
+
+```
+Objective (natural language)
+  → Orchestrator agent plans the run
+  → Data analysis + validation
+  → Feature engineering
+  → Model training + hyperparameter optimisation
+  → Evaluation + explainability
+  → Model registry
+  → Human approval
+  → Deployment (REST API)
+  → Continuous monitoring
+  → Retraining + re-evaluation (gated)
+```
+
+## Agents
+
+| Agent | Responsibility |
+|---|---|
+| Orchestrator | Plans and coordinates the workflow |
+| Data Analyst | EDA and data quality issues |
+| Data Engineering | Cleaning, transformation, validation |
+| Feature Engineering | Creates and selects features |
+| ML Research | Recommends algorithms |
+| Training | Trains and tunes candidates |
+| Evaluation | Accuracy, bias, generalisation |
+| Debugging | Diagnoses pipeline failures |
+| Deployment | Packages and deploys approved models |
+| Monitoring | Drift and performance degradation |
+| Documentation | Reports and model cards |
+
+## Stack
+
+- **Backend:** Python 3.12, FastAPI, SQLAlchemy, PostgreSQL, Celery + Redis
+- **Agents:** LangGraph, OpenAI API
+- **ML:** scikit-learn, XGBoost, LightGBM, Optuna, SHAP
+- **Data:** Pandas, Polars, Great Expectations
+- **MLOps:** MLflow (tracking + registry), Evidently (drift), Docker, GitHub Actions, Prometheus + Grafana
+- **Frontend:** Next.js, TypeScript, Tailwind CSS
+
+## Repository layout
+
+```
+backend/    FastAPI service, ML engine and agents
+docs/       Project brief, daily plan, design notes
+scripts/    Developer tooling
+frontend/   Next.js app (from Milestone 1, day 8)
+```
+
+## Run the backend
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd backend
+uv sync
+uv run uvicorn app.main:app --reload   # http://localhost:8000/docs
+uv run pytest
+```
+
+## Roadmap
+
+1. Project foundation — API, database, dataset upload, frontend shell
+2. Intelligent data processing — profiling, EDA, preprocessing, validation, leakage checks
+3. Automated ML engine — problem detection, model zoo, cross-validation, Optuna, MLflow
+4. Multi-agent intelligence — LangGraph agents, objective parsing, error recovery, SHAP reports
+5. Production MLOps — registry, versioning, approval gate, Docker serving, rollback
+6. Autonomous monitoring — drift detection, alerts, root-cause analysis, gated retraining
+7. Production readiness — auth, sandboxing, token limits, tests, benchmarks, docs
+
+Full specification: [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md).
