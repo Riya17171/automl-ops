@@ -64,10 +64,13 @@ Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
 cd backend
+cp .env.example .env                    # optional: every setting has a default
 uv sync
 uv run uvicorn app.main:app --reload   # http://localhost:8000/docs
 uv run pytest
 ```
+
+Settings come from `AUTOML_*` environment variables or `backend/.env` (see [`backend/.env.example`](backend/.env.example)). Logs are JSON by default (`AUTOML_LOG_FORMAT=console` for readable local logs), and every request gets an `X-Request-ID` that appears in its log lines.
 
 ## Roadmap
 

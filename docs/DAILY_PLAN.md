@@ -9,7 +9,7 @@ If a day's work runs long, commit the part that works and move the rest to the n
 ## Milestone 1 — Project Foundation (Dec 21 – Dec 30)
 
 - [x] **2026-12-21** `chore: initialize AutoML Ops repository` — README, project brief, this plan, FastAPI skeleton with /health and its test, commit reminder script
-- [ ] **2026-12-22** `feat(backend): add settings and structured logging` — pydantic-settings config, .env.example, JSON logging, app factory
+- [x] **2026-12-22** `feat(backend): add settings and structured logging` — pydantic-settings config, .env.example, JSON logging, app factory
 - [ ] **2026-12-23** `feat(db): set up PostgreSQL with SQLAlchemy and Alembic` — engine/session, first migration with a datasets table
 - [ ] **2026-12-24** `feat(api): add dataset upload endpoint` — CSV/Parquet upload, size and type limits, file stored on disk, metadata row in DB
 - [ ] **2026-12-25** `feat(api): list, get, delete and preview datasets` — paginated list, first-N-rows preview endpoint
