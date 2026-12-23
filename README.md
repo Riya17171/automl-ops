@@ -60,17 +60,21 @@ frontend/   Next.js app (from Milestone 1, day 8)
 
 ## Run the backend
 
-Requires [uv](https://docs.astral.sh/uv/).
+Requires [uv](https://docs.astral.sh/uv/) and a running PostgreSQL server.
 
 ```bash
 cd backend
 cp .env.example .env                    # optional: every setting has a default
 uv sync
+createdb automl                         # once
+uv run alembic upgrade head             # create or update the tables
 uv run uvicorn app.main:app --reload   # http://localhost:8000/docs
 uv run pytest
 ```
 
 Settings come from `AUTOML_*` environment variables or `backend/.env` (see [`backend/.env.example`](backend/.env.example)). Logs are JSON by default (`AUTOML_LOG_FORMAT=console` for readable local logs), and every request gets an `X-Request-ID` that appears in its log lines.
+
+The database defaults to `automl` on `localhost:5432`; set `AUTOML_DATABASE_URL` to use another one. After changing a model in `app/models/`, generate a migration with `uv run alembic revision --autogenerate -m "describe the change"` and review it before committing. Database tests create and drop their own temporary database, and are skipped if PostgreSQL is not reachable.
 
 ## Roadmap
 

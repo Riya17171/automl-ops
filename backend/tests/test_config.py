@@ -44,3 +44,9 @@ def test_rejects_invalid_values(monkeypatch, variable, value):
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_repr_hides_database_url():
+    settings = Settings(_env_file=None, database_url="postgresql+psycopg://u:hunter2@db/automl")
+
+    assert "hunter2" not in repr(settings)

@@ -6,7 +6,7 @@ Every variable is prefixed with ``AUTOML_``; see ``backend/.env.example``.
 from functools import lru_cache
 from typing import Annotated, Literal
 
-from pydantic import BeforeValidator
+from pydantic import BeforeValidator, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
@@ -33,6 +33,12 @@ class Settings(BaseSettings):
 
     # Origins allowed to call the API from a browser (the Next.js frontend).
     cors_origins: list[str] = ["http://localhost:3000"]
+
+    # SQLAlchemy URL. Left out of repr() because it can contain a password.
+    database_url: str = Field(
+        default="postgresql+psycopg://localhost:5432/automl",
+        repr=False,
+    )
 
 
 @lru_cache
