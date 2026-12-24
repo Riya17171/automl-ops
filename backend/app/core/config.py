@@ -4,10 +4,13 @@ Every variable is prefixed with ``AUTOML_``; see ``backend/.env.example``.
 """
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import BeforeValidator, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 
@@ -39,6 +42,10 @@ class Settings(BaseSettings):
         default="postgresql+psycopg://localhost:5432/automl",
         repr=False,
     )
+
+    # Where uploaded files are kept, and the largest file accepted.
+    storage_dir: Path = BACKEND_DIR / "storage"
+    max_upload_bytes: int = Field(default=100 * 1024 * 1024, gt=0)
 
 
 @lru_cache

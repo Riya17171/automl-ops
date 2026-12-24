@@ -76,6 +76,14 @@ Settings come from `AUTOML_*` environment variables or `backend/.env` (see [`bac
 
 The database defaults to `automl` on `localhost:5432`; set `AUTOML_DATABASE_URL` to use another one. After changing a model in `app/models/`, generate a migration with `uv run alembic revision --autogenerate -m "describe the change"` and review it before committing. Database tests create and drop their own temporary database, and are skipped if PostgreSQL is not reachable.
 
+### Upload a dataset
+
+```bash
+curl -F file=@churn.csv -F name="Customer churn" http://localhost:8000/datasets
+```
+
+`POST /datasets` accepts `.csv` and `.parquet` files up to 100 MB (`AUTOML_MAX_UPLOAD_BYTES`). Files are stored under `backend/storage/` (`AUTOML_STORAGE_DIR`), and their metadata in the `datasets` table.
+
 ## Roadmap
 
 1. Project foundation — API, database, dataset upload, frontend shell
