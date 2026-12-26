@@ -12,8 +12,8 @@ If a day's work runs long, commit the part that works and move the rest to the n
 - [x] **2026-12-22** `feat(backend): add settings and structured logging` — pydantic-settings config, .env.example, JSON logging, app factory
 - [x] **2026-12-23** `feat(db): set up PostgreSQL with SQLAlchemy and Alembic` — engine/session, first migration with a datasets table
 - [x] **2026-12-24** `feat(api): add dataset upload endpoint` — CSV/Parquet upload, size and type limits, file stored on disk, metadata row in DB
-- [ ] **2026-12-25** `feat(api): list, get, delete and preview datasets` — paginated list, first-N-rows preview endpoint
-- [ ] **2026-12-26** `test(api): cover dataset endpoints` — pytest fixtures with a throwaway test database (light day)
+- [ ] **2026-12-25** ~~`feat(api): list, get, delete and preview datasets`~~ — missed; built on Dec 26 together with its tests
+- [x] **2026-12-26** `feat(api): list, get, delete and preview datasets` — paginated list, first-N-rows preview (CSV and Parquet via Polars), tests for every dataset endpoint against a throwaway test database (Dec 25 + Dec 26 work)
 - [ ] **2026-12-27** `ci: run ruff and pytest on GitHub Actions` — workflow on push and pull request, Postgres service container (light day)
 - [ ] **2026-12-28** `feat(frontend): scaffold Next.js app with Tailwind` — frontend/ with TypeScript, layout, navigation, API client
 - [ ] **2026-12-29** `feat(frontend): dataset upload page` — drag-and-drop, progress, error states, wired to the API
