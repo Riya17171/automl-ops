@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to the same branch or PR cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (lint, migrations, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: automl
+          POSTGRES_PASSWORD: automl
+          POSTGRES_DB: automl
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U automl"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      AUTOML_ENVIRONMENT: test
+      AUTOML_DATABASE_URL: postgresql+psycopg://automl:automl@localhost:5432/automl
+      # Fail, don't skip, the database tests if Postgres is unreachable.
+      AUTOML_REQUIRE_DATABASE: "1"
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      # --locked fails if uv.lock is out of date with pyproject.toml.
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check --output-format=github .
+
+      - name: Check formatting
+        run: uv run ruff format --check .
+
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+
+      # Fails if a model changed without a matching migration.
+      - name: Check models match migrations
+        run: uv run alembic check
+
+      - name: Run tests
+        run: uv run pytest -q -rs

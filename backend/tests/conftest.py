@@ -1,3 +1,4 @@
+import os
 import uuid
 from pathlib import Path
 
@@ -38,7 +39,11 @@ def database_url():
             connection.execute(text(f"CREATE DATABASE {name}"))
     except OperationalError as error:
         admin.dispose()
-        pytest.skip(f"PostgreSQL is not available: {error.orig}")
+        message = f"PostgreSQL is not available: {error.orig}"
+        # CI sets this so a missing database fails the run instead of skipping half the tests.
+        if os.environ.get("AUTOML_REQUIRE_DATABASE") == "1":
+            pytest.fail(message)
+        pytest.skip(message)
 
     yield server_url.set(database=name).render_as_string(hide_password=False)
 

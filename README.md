@@ -1,5 +1,7 @@
 # AutoML Ops — Autonomous ML Engineer
 
+[![CI](https://github.com/Riya17171/automl-ops/actions/workflows/ci.yml/badge.svg)](https://github.com/Riya17171/automl-ops/actions/workflows/ci.yml)
+
 An agentic platform that turns a raw dataset and a plain-English objective into an evaluated, deployable and monitored machine learning model.
 
 > "Predict customer churn while minimizing false negatives."
