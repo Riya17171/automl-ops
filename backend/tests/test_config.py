@@ -1,7 +1,18 @@
+import os
+
 import pytest
 from pydantic import ValidationError
 
 from app.core.config import Settings
+
+
+@pytest.fixture(autouse=True)
+def clean_environment(monkeypatch):
+    """These tests check parsing and defaults, so the machine's own AUTOML_* variables
+    (CI sets several) must not leak in."""
+    for name in list(os.environ):
+        if name.startswith("AUTOML_"):
+            monkeypatch.delenv(name)
 
 
 def test_defaults():
