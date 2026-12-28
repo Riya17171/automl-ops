@@ -57,7 +57,7 @@ Objective (natural language)
 backend/    FastAPI service, ML engine and agents
 docs/       Project brief, daily plan, design notes
 scripts/    Developer tooling
-frontend/   Next.js app (from Milestone 1, day 8)
+frontend/   Next.js app (see frontend/README.md)
 ```
 
 ## Run the backend
