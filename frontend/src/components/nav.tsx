@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-type Item = { label: string; href: string; ready: boolean };
+type Item = { label: string; href: string; ready: boolean; section?: string };
 
 // Sections appear as "soon" until their milestone ships (see docs/DAILY_PLAN.md).
 const ITEMS: Item[] = [
   { label: "Overview", href: "/", ready: true },
-  { label: "Datasets", href: "/datasets", ready: false },
+  // Until the list page lands, Datasets opens the upload page.
+  { label: "Datasets", href: "/datasets/upload", section: "/datasets", ready: true },
   { label: "Experiments", href: "/experiments", ready: false },
   { label: "Models", href: "/models", ready: false },
   { label: "Monitoring", href: "/monitoring", ready: false },
@@ -31,7 +32,8 @@ export function Nav() {
             </span>
           );
         }
-        const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+        const section = item.section ?? item.href;
+        const active = section === "/" ? pathname === "/" : pathname.startsWith(section);
         return (
           <Link
             key={item.href}

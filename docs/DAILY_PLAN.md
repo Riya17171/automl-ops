@@ -16,7 +16,7 @@ If a day's work runs long, commit the part that works and move the rest to the n
 - [x] **2026-12-26** `feat(api): list, get, delete and preview datasets` — paginated list, first-N-rows preview (CSV and Parquet via Polars), tests for every dataset endpoint against a throwaway test database (Dec 25 + Dec 26 work)
 - [x] **2026-12-27** `ci: run ruff and pytest on GitHub Actions` — workflow on push and pull request, Postgres service container (light day)
 - [x] **2026-12-28** `feat(frontend): scaffold Next.js app with Tailwind` — frontend/ with TypeScript, layout, navigation, API client
-- [ ] **2026-12-29** `feat(frontend): dataset upload page` — drag-and-drop, progress, error states, wired to the API
+- [x] **2026-12-29** `feat(frontend): dataset upload page` — drag-and-drop, progress, error states, wired to the API
 - [ ] **2026-12-30** `feat(frontend): datasets list and preview pages` — table preview; docs/LOCAL_DEV.md; Milestone 1 done
 
 ## Milestone 2 — Intelligent Data Processing (Dec 31 – Jan 10)

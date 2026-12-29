@@ -72,7 +72,7 @@ jobs:
         run: uv run pytest -q -rs
 
   frontend:
-    name: Frontend (lint, types, build)
+    name: Frontend (lint, types, tests, build)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -96,6 +96,9 @@ jobs:
 
       - name: Type-check
         run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
 
       - name: Build
         run: npm run build

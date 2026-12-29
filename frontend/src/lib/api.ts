@@ -53,7 +53,7 @@ export class ApiError extends Error {
 }
 
 /** FastAPI sends `detail` as a string, or as a list of validation errors. */
-function detailMessage(body: unknown): string | null {
+export function detailMessage(body: unknown): string | null {
   if (!body || typeof body !== "object" || !("detail" in body)) return null;
   const detail = (body as { detail: unknown }).detail;
   if (typeof detail === "string") return detail;
@@ -120,4 +120,56 @@ export function uploadDataset(file: File, name?: string): Promise<Dataset> {
   form.append("file", file);
   if (name) form.append("name", name);
   return request("/datasets", { method: "POST", body: form });
+}
+
+/**
+ * Upload with progress reporting. fetch() cannot report upload progress, so this
+ * uses XMLHttpRequest. Aborting the signal cancels the upload and rejects with an
+ * AbortError.
+ */
+export function uploadDatasetWithProgress(
+  file: File,
+  {
+    name,
+    onProgress,
+    signal,
+  }: { name?: string; onProgress?: (fraction: number) => void; signal?: AbortSignal } = {},
+): Promise<Dataset> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Upload cancelled.", "AbortError"));
+      return;
+    }
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_URL}/datasets`);
+    xhr.responseType = "json";
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress?.(event.loaded / event.total);
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        resolve(xhr.response as Dataset);
+        return;
+      }
+      reject(
+        new ApiError(
+          detailMessage(xhr.response) ?? `Upload failed with status ${xhr.status}.`,
+          xhr.status,
+          xhr.getResponseHeader("x-request-id"),
+        ),
+      );
+    };
+    // Also fires when the server closes the connection early, e.g. on an oversized body.
+    xhr.onerror = () =>
+      reject(new ApiError(`The upload failed. Check that the API at ${API_URL} is running.`, 0));
+    xhr.onabort = () => reject(new DOMException("Upload cancelled.", "AbortError"));
+    signal?.addEventListener("abort", () => xhr.abort(), { once: true });
+
+    const form = new FormData();
+    form.append("file", file);
+    if (name) form.append("name", name);
+    xhr.send(form);
+  });
 }
