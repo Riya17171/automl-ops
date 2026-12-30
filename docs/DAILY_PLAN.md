@@ -17,12 +17,13 @@ If a day's work runs long, commit the part that works and move the rest to the n
 - [x] **2026-12-27** `ci: run ruff and pytest on GitHub Actions` — workflow on push and pull request, Postgres service container (light day)
 - [x] **2026-12-28** `feat(frontend): scaffold Next.js app with Tailwind` — frontend/ with TypeScript, layout, navigation, API client
 - [x] **2026-12-29** `feat(frontend): dataset upload page` — drag-and-drop, progress, error states, wired to the API
-- [ ] **2026-12-30** `feat(frontend): datasets list and preview pages` — table preview; docs/LOCAL_DEV.md; Milestone 1 done
+- [x] **2026-12-30** `docs: add local development guide` — docs/LOCAL_DEV.md (the list and preview pages moved to Dec 31)
 
 ## Milestone 2 — Intelligent Data Processing (Dec 31 – Jan 10)
 
-- [ ] **2026-12-31** `feat(profiling): infer column types` — numeric, categorical, datetime, text and ID-like detection with Polars
-- [ ] **2027-01-01** `feat(profiling): compute per-column statistics` — missing %, cardinality, distributions, top values, stored as a JSON profile
+- [ ] **2026-12-31** `feat(frontend): datasets list and preview pages` — table preview; Milestone 1 done; column type inference moves into Jan 1
+- [ ] **2027-01-01** `feat(profiling): infer column types` + per-column statistics — numeric, categorical, datetime, text and ID-like detection with Polars
+- [ ] ~~2027-01-01~~ `feat(profiling): compute per-column statistics` — missing %, cardinality, distributions, top values, stored as a JSON profile
 - [ ] **2027-01-02** `feat(api): expose dataset profile endpoint` — /datasets/{id}/profile, profile cached in the database
 - [ ] **2027-01-03** `feat(eda): add correlations and target analysis` — correlation matrix, feature-vs-target relationships, class balance
 - [ ] **2027-01-04** `feat(quality): detect data quality issues` — duplicates, constant columns, high-missing columns, IQR outliers

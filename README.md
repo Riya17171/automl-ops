@@ -96,4 +96,4 @@ curl -F file=@churn.csv -F name="Customer churn" http://localhost:8000/datasets
 6. Autonomous monitoring — drift detection, alerts, root-cause analysis, gated retraining
 7. Production readiness — auth, sandboxing, token limits, tests, benchmarks, docs
 
-Full specification: [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md).
+Local setup: [`docs/LOCAL_DEV.md`](docs/LOCAL_DEV.md). Full specification: [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md).
